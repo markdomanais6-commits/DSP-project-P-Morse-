@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Encoder | P-MORSE</title>
+<script>try{if(localStorage.getItem('pm-theme')==='light')document.documentElement.dataset.theme='light'}catch(e){}</script>
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#22d3c5"><link rel="stylesheet" href="css/style.css"></head><body>
+<div class="app">
+<aside><a class="logo" href="index.html" style="text-decoration:none;color:inherit"><img src="img/logo.jpg" alt="P-MORSE logo"><span>P-MORSE</span></a>
+<nav><a href="index.html"><span class="ic">◎</span>Overview</a><a href="encoder.html" class="on"><span class="ic">♪</span>Encoder</a><a href="live.html"><span class="ic">◉</span>Live decoder</a><a href="text.html"><span class="ic">✎</span>Text &amp; file</a><a href="reference.html"><span class="ic">☰</span>Reference</a></nav><div class="foot">Tap Reference to hear any letter.<br>Best in Chrome, Edge or Safari.</div></aside>
+<main>
+<div class="head"><div><h1>Encoder</h1><div class="sub">Text to Morse, as sound.</div></div><div class="chips"><span class="chip p"><i></i>ITU Morse</span><button class="chip" id="theme" type="button" style="cursor:pointer;font:inherit;font-size:12px" title="Switch light / dark mode"><span id="themeIc">☀</span><b id="themeTx" style="font-weight:500">Light mode</b></button></div></div>
+
+<div class="grid"><section class="card"><h2 class="p">Text → Morse</h2>
+<textarea id="txt">HELLO WORLD</textarea><div class="mo" id="mOut"></div><div class="now"><div class="nl" id="nowLetter">-</div><div><div class="nc" id="nowCode"></div><div class="nt" id="nowText">Press Play to see each letter light up.</div></div></div>
+<div class="row"><div class="lamp" id="lamp"></div><label>Speed <span id="wpmv">15 WPM</span><input type="range" id="wpm" min="5" max="40" value="15"></label><label>Tone <span id="freqv">600 Hz</span><input type="range" id="freq" min="300" max="1000" value="600" step="10"></label></div>
+<div class="row"><button class="btn main" id="play">▶ Play</button><button class="btn" id="stop">■ Stop</button><button class="btn" id="dl">Download WAV</button></div>
+<div class="row"><button class="btn" id="say">🔊 Say text</button><button class="btn main" id="voice">🎤 Speak</button><span class="st" id="vstatus" style="margin:0">Say a word and hear it in Morse.</span></div></section>
+<section class="card"><h2>Signal</h2><canvas id="cvE" width="900" height="300"></canvas><div class="st">Waveform of the sound while it plays.</div></section></div>
+</main></div>
+<script src="js/common.js"></script><script src="js/encoder.js"></script>
+<script src="js/offline.js"></script>
+</body></html>

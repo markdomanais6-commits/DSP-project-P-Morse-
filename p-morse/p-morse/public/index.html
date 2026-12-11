@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Overview | P-MORSE</title>
+<script>try{if(localStorage.getItem('pm-theme')==='light')document.documentElement.dataset.theme='light'}catch(e){}</script>
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#22d3c5"><link rel="stylesheet" href="css/style.css"></head><body>
+<div class="app">
+<aside><a class="logo" href="index.html" style="text-decoration:none;color:inherit"><img src="img/logo.jpg" alt="P-MORSE logo"><span>P-MORSE</span></a>
+<nav><a href="index.html" class="on"><span class="ic">◎</span>Overview</a><a href="encoder.html"><span class="ic">♪</span>Encoder</a><a href="live.html"><span class="ic">◉</span>Live decoder</a><a href="text.html"><span class="ic">✎</span>Text &amp; file</a><a href="reference.html"><span class="ic">☰</span>Reference</a></nav><div class="foot">Tap Reference to hear any letter.<br>Best in Chrome, Edge or Safari.</div></aside>
+<main>
+<div class="head"><div><h1>P-MORSE</h1><div class="sub">Turn text into sound, and sound back into text.</div></div><div class="chips"><span class="chip" id="chipMic"><i></i><b id="chipTxt" style="font-weight:500">Mic off</b></span><span class="chip p"><i></i>ITU Morse</span><button class="chip" id="theme" type="button" style="cursor:pointer;font:inherit;font-size:12px" title="Switch light / dark mode"><span id="themeIc">☀</span><b id="themeTx" style="font-weight:500">Light mode</b></button></div></div>
+
+<div class="stats"><div class="card stat"><b id="sChars">0</b><span>Characters encoded</span></div><div class="card stat"><b id="sDur">0.0s</b><span>Playback length</span></div><div class="card stat"><b id="sWpm">15</b><span>Speed (WPM)</span></div><div class="card stat"><b id="sDec">0</b><span>Characters decoded</span></div></div>
+<div class="grid">
+<section class="card"><h2>Live audio · <span id="inLbl">600 Hz</span></h2>
+<canvas id="cv" width="900" height="300"></canvas><div class="sym" id="sym"></div><div class="out" id="aOut">Decoded text appears here…</div>
+<div class="row"><button class="btn main" id="mic">Start listening</button><button class="btn" id="clr">Clear</button><button class="btn" id="sayL">🔊 Read aloud</button><label style="flex-direction:row;align-items:center;gap:6px"><input type="checkbox" id="auto">Auto-speak words</label><label>Expected speed <span id="dwpmv">15 WPM</span><input type="range" id="dwpm" min="5" max="40" value="15"></label><label>Sensitivity <span id="sensv">50</span><input type="range" id="sens" min="10" max="90" value="50"></label></div>
+<div class="st" id="status">Idle. Play Morse near your mic, or upload a clean tone file under &quot;Text &amp; file&quot;.</div></section>
+<section class="card"><h2 class="p">Text → Morse</h2>
+<textarea id="txt">HELLO WORLD</textarea><div class="mo" id="mOut"></div><div class="now"><div class="nl" id="nowLetter">-</div><div><div class="nc" id="nowCode"></div><div class="nt" id="nowText">Press Play to see each letter light up.</div></div></div>
+<div class="row"><div class="lamp" id="lamp"></div><label>Speed <span id="wpmv">15 WPM</span><input type="range" id="wpm" min="5" max="40" value="15"></label><label>Tone <span id="freqv">600 Hz</span><input type="range" id="freq" min="300" max="1000" value="600" step="10"></label></div>
+<div class="row"><button class="btn main" id="play">▶ Play</button><button class="btn" id="stop">■ Stop</button><button class="btn" id="dl">Download WAV</button></div>
+<div class="row"><button class="btn" id="say">🔊 Say text</button><button class="btn main" id="voice">🎤 Speak</button><span class="st" id="vstatus" style="margin:0">Say a word and hear it in Morse.</span></div></section>
+<section class="card"><h2>Decode Morse text</h2>
+<textarea id="mIn" placeholder="Dots and dashes. Space between letters, / between words">.... . .-.. .-.. --- / .-- --- .-. .-.. -..</textarea>
+<div class="row"><button class="btn main" id="decBtn">Decode</button><button class="btn" id="sayD">🔊 Read aloud</button><button class="btn" id="playM">▶ Play</button></div>
+<div class="out" id="tOut">—</div></section>
+<section class="card"><h2 class="p">Decode an audio file</h2><div class="sub" style="margin-bottom:8px">Works best with a clean beep tone. Uses the speed and sensitivity from the live decoder.</div><label>Choose file<input type="file" id="file" accept="audio/*"></label><div class="st" id="fstatus"></div></section>
+<section class="card full"><h2 class="p">Decoded result · Morse, word &amp; pronunciation</h2><div class="res"><div class="rb"><span>Morse code</span><div class="rv m" id="rMorse">—</div></div><div class="rb"><span>Decoded word(s)</span><div class="rv w" id="rWord">—</div><div class="st" id="rText" style="margin:0"></div></div><div class="rb"><span>Pronunciation</span><div class="prs" id="rIPA">—</div><button class="btn main" id="rSay">🔊 Say all</button></div></div></section><section class="card full"><h2>Reference chart · tap to hear</h2><div class="chart" id="chart"></div></section>
+</div>
+</main></div>
+<script src="js/common.js"></script><script src="js/encoder.js"></script><script src="js/live.js"></script><script src="js/text.js"></script><script src="js/reference.js"></script><script src="js/index.js"></script>
+<script src="js/offline.js"></script>
+</body></html>
